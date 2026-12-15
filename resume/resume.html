@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Niyath Nair – Resume</title>
+<style>
+@page{size:A4;margin:12mm 14mm}
+*{box-sizing:border-box}
+body{font-family:"Lato","Helvetica Neue",Arial,sans-serif;font-size:9.6pt;line-height:1.32;color:#111;margin:0}
+h1{font-size:23pt;text-align:center;margin:0 0 2px;letter-spacing:.3px}
+.contact{text-align:center;font-size:8.2pt;white-space:nowrap;color:#333;margin-bottom:6px}
+.contact a{color:#333;text-decoration:none}
+h2{font-size:10.2pt;letter-spacing:1.1px;text-transform:uppercase;border-bottom:1.3px solid #111;margin:9px 0 4px;padding-bottom:1px}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:4px;break-inside:avoid}
+.row .r{white-space:nowrap;color:#222}
+.row i{color:#333}
+ul{margin:1px 0 2px;padding-left:15px}
+li{margin:1.2px 0}
+p{margin:2px 0}
+.sk{display:grid;grid-template-columns:128px 1fr;row-gap:1.5px}
+.sk b{font-weight:700}
+.note{color:#444;font-size:8.8pt}
+.pub{margin:3px 0 2px;padding:3px 7px;border-left:3px solid #111;background:#f3f3f3;break-inside:avoid}
+a{color:#111}
+.pb{break-before:page}
+</style></head><body>
+
+<h1>Niyath Nair</h1>
+<div class="contact">Bengaluru, India &nbsp;|&nbsp; iamniyathnair@gmail.com &nbsp;|&nbsp; linkedin.com/in/niyath-nair-9601b0231 &nbsp;|&nbsp; github.com/Niyathnair &nbsp;|&nbsp; nsquaredzz.github.io</div>
+
+<h2>Research Summary</h2>
+<p>Machine-learning researcher working on <b>efficient video understanding</b>, <b>vision transformers</b> and <b>grounded LLM systems</b>. Author of a proof-backed approach to skipping video patches (<i>Certified Skip</i>; single-author preprint with theory, a competitive-ratio bound and an audit of seven published token reducers), and of CLIF-GPT, a model that gives a frozen LLM physical common sense learned from video. In industry, built <b>AntQL, ranked #1 on all three LiveSQLBench leaderboards</b> (Oct 2026), and production RAG / knowledge-graph systems evaluated against held-out benchmarks. Comfortable moving between theorems, ablations and C++/PyTorch implementations. B.Tech, IIT Jodhpur.</p>
+<p class="note"><b>Research interests:</b> token-efficient video &amp; multimodal models · guarantees for learned and heuristic pipelines · object-centric world models · retrieval and reasoning over structured knowledge · rigorous evaluation of LLM systems</p>
+
+<h2>Education</h2>
+<div class="row"><div><b>Indian Institute of Technology (IIT) Jodhpur</b> — <i>Bachelor of Technology (B.Tech)</i></div><div class="r">2021 – 2025</div></div>
+<p>Core Member, Google Developer Student Club (2022–25).</p>
+
+<h2>Publications &amp; Preprints</h2>
+<div class="pub"><b>Certified Event-Proportional Video Compute: Skip Certificates for Moving Cameras, a Bound on What Any Sound Rule Must Keep, and an Audit of Video Token Reducers.</b> <b>N. Nair</b> (sole author). Preprint, Nov 2026. LaTeX source and code: github.com/nsquaredzz/certified-skip</div>
+<ul>
+<li><b>Moving cameras:</b> extended the certificate to a group of warps (per-frame homography + per-patch refinement, reference held in a world canvas). Drops a <b>median 72.8% of patches on 90 DAVIS 2017 clips</b> vs 43.5% for the best fixed-camera rule, with <b>zero violations in 20,242 audited patches</b> (exact persistence diagrams).</li>
+<li><b>Competitive bound:</b> proved the causal rule keeps at most <b>2× the patches of a clairvoyant schedule at Δ/2, plus one</b>, and that no deterministic causal rule is competitive above Δ/2; empirically within 18% of the clairvoyant optimum on real footage.</li>
+<li><b>Audit of seven published token reducers</b> (EVS, RLT, TimeChat-Online, FrameFusion, DyCoke, PruneVid, LongVU) on six planted-event types at matched budgets: consecutive-frame rules miss slow fades, periodic-anchor rules miss brief and small events; the certified rule catches both.</li>
+</ul>
+
+<h2>Research Projects</h2>
+<div class="row"><div><b>Certified Skip: certified patch skipping for video transformers</b> — <i>C++17, PyTorch</i></div><div class="r">github.com/nsquaredzz/certified-skip</div></div>
+<ul>
+<li>Designed a one-line rule — skip a patch while the spread of its change since the last sent copy stays below Δ — and <b>proved</b> (via the 2007 persistence-diagram stability theorem) that no feature of contrast Δ or more appears, vanishes, splits or merges in a skipped patch; a matching construction shows the threshold cannot be raised.</li>
+<li>Skips a <b>median 98.9% of patches over 25 fixed-camera clips</b> (90.8% worst case) and keeps every planted 3×3 and 5×5 px object and 249/250 slow fades.</li>
+<li><b>End-to-end with an unmodified Qwen2-VL-2B:</b> a slowly appearing object reached the model in <b>48/48 trials vs 6/48</b> for a consecutive-frame heuristic at the same skip rate; a certificate against the copy the model actually holds raised this from 27 to 48/48 on a fade-in test, at ~0.5 pt of skip rate.</li>
+<li>Added a <b>sequential quickest-detection test</b> for objects too faint for any single frame (6×6 px, contrast 12: <b>96% kept vs 13%</b> for 0.1 pt of skip rate); a <b>lower bound on sends</b> and a look-ahead rule needing about half the sends at 8 frames; and showed heuristic error grows with frame rate (median <b>11.6× more wrong pixels</b> at 25–30 fps).</li>
+<li>Header-only C++17 core at <b>467 fps (352×288) / 89 fps (720p)</b> on one thread; pixel-accurate object masks at 19–25 fps on 1080p. Every decision is implemented twice (C++ and NumPy) and must agree, with 51 tests that check the theorems on data. Documented failed ideas alongside results.</li>
+</ul>
+
+<div class="row"><div><b>CLIF-GPT: teaching LLMs intuitive physics from video</b> — <i>PyTorch</i></div><div class="r">github.com/Niyathnair/CLIF-GPT</div></div>
+<ul>
+<li>Built a model that gives a <b>frozen LLM</b> physical common sense learned from video: it tracks objects, learns cause and effect (support lost → fall) and steers next-token predictions on <b>unseen prompts, zero-shot</b>.</li>
+<li>Object-centric dynamics encoder (slot attention, YOLO-World tracking, neural-ODE state prediction) fused into the LLM via cross-attention and a low-rank logit-bias projector, trained JEPA-style; <b>derived a KL-divergence bound</b> between the fused and ideal causal next-token distributions; end-to-end Physion pipeline with live webcam and web demos.</li>
+</ul>
+
+<h2>Industry Research &amp; Engineering Experience</h2>
+<div class="row"><div><b>AntHill AI</b> — <i>Founding Research Engineer, Bengaluru</i></div><div class="r">Jul 2026 – Present</div></div>
+<ul>
+<li>Developed <b>AntQL</b>, an ontology-grounded text-to-SQL agent ranked <b>#1 on all three LiveSQLBench leaderboards</b> (Oct 2026): SQLite <b>72.22%</b>, Base <b>57.00%</b>, Large <b>53.33%</b>, ahead of the #2 entry by +1.11, +6.67 and +18.12 points (Base and Large with Claude Opus 5.5).</li>
+<li>Built a Claude-based retrieval agent combining BM25, vector and Personalized PageRank graph search, lifting the internal enterprise-QA benchmark from <b>48 to 90</b> (94% answer accuracy); raised reranking <b>nDCG@10 from 0.75 to 0.97</b> with a bi-encoder reranker; served full-graph PageRank at ~15 ms/query via sparse caching.</li>
+<li>Engineered a source-agnostic LLM knowledge-graph pipeline with entity resolution and time-aware facts: <b>82K+ entities, 146K+ relations</b> per production build across Slack, Jira, Confluence, GitHub and Drive; build time cut 40%.</li>
+<li>Designed multi-tenant security and infrastructure: Postgres row-level security mirroring source-system permissions, service-wide RBAC, per-customer AWS stacks in Terraform.</li>
+</ul>
+<div class="row"><div><b>slice Small Finance Bank</b> — <i>Product Analyst, Bengaluru</i></div><div class="r">May 2025 – Jul 2026</div></div>
+<ul>
+<li>Led automation of RBI regulatory reporting with a multi-agent AI pipeline that extracts, reconciles and validates data and prepares submission-ready returns, <b>saving 3 FTEs</b> of manual work.</li>
+<li>Built <b>Donna</b>, a Slack-native assistant connected via Model Context Protocol (MCP) to the bank's data and internal tools; adopted by finance, analytics, marketing and other non-technical teams.</li>
+</ul>
+<div class="row"><div><b>Jio Platforms</b> — <i>Data Science Intern (2024); Data Scientist Intern (2023)</i></div><div class="r">May – Jul 2024; May – Jul 2023</div></div>
+<ul>
+<li>2024: fine-tuned transformer sentiment classifiers to <b>0.90 F1</b>; clustered <b>1.1M user reviews</b> with DBSCAN.</li>
+<li>2023: improved 5G signal-strength prediction by <b>8%</b> (0.912 F1, 0.94 ROC-AUC) with XGBoost and path-loss diffraction features (EP-MKED).</li>
+</ul>
+
+<h2>Other Projects</h2>
+<div class="row"><div><b>Curvetopia</b> — <i>Adobe GenSolve Hackathon</i></div><div class="r">github.com/Niyathnair/Adobe-Gensolve</div></div>
+<ul><li>Geometry pipeline that identifies, regularizes and completes hand-drawn 2D curves: shape-context matching with Hungarian assignment, PCA-aligned fitting, symmetry detection by reflected-point matching, spline merging of fragmented, occluded contours.</li></ul>
+
+<h2>Awards</h2>
+<div class="row"><div><b>#1 on all three LiveSQLBench leaderboards</b> (AntQL)</div><div class="r">Oct 2026</div></div>
+<div class="row" style="margin-top:1px"><div><b>Powerhouse Player Award</b>, slice Small Finance Bank</div><div class="r">2026</div></div>
+<div class="row" style="margin-top:1px"><div><b>National Semi-Finalist (Top 50)</b>, Tata Imagination Challenge</div><div class="r">2025</div></div>
+
+<h2>Technical Skills</h2>
+<div class="sk">
+<b>Languages</b><span>Python, C++17, SQL, TypeScript</span>
+<b>ML &amp; Deep Learning</b><span>PyTorch, Hugging Face Transformers, TensorFlow, scikit-learn, XGBoost, vision transformers (ViT), JEPA, neural ODEs</span>
+<b>Vision &amp; Multimodal</b><span>Qwen2-VL, SigLIP, YOLO-World, ByteTrack, slot attention, DAVIS / Physion, persistent homology, token pruning</span>
+<b>LLMs &amp; Retrieval</b><span>LLM agents, RAG, MCP, knowledge graphs, text-to-SQL, BM25, pgvector, reranking</span>
+<b>Theory &amp; Evaluation</b><span>Proofs and competitive analysis, sequential detection, test-set design, LLM-as-judge, recall@k, nDCG, ablations, benchmark audits</span>
+<b>Systems &amp; Cloud</b><span>PostgreSQL (RLS, asyncpg), FastAPI, Celery, Redis, Next.js, AWS (ECS, Aurora), Terraform</span>
+</div>
+</body></html>
