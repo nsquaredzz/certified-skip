@@ -2,7 +2,7 @@
 <style>
 @page{size:A4;margin:10mm 13mm}
 *{box-sizing:border-box}
-body{font-family:"Lato","Helvetica Neue",Arial,sans-serif;font-size:9.1pt;line-height:1.27;color:#111;margin:0}
+body{font-family:"Lato","Helvetica Neue",Arial,sans-serif;font-size:9.4pt;line-height:1.27;color:#111;margin:0}
 h1{font-size:23pt;text-align:center;margin:0 0 2px;letter-spacing:.3px}
 .contact{text-align:center;font-size:8.2pt;white-space:nowrap;color:#333;margin-bottom:6px}
 .contact a{color:#333;text-decoration:none}
@@ -25,8 +25,8 @@ a{color:#111}
 <div class="contact">Bengaluru, India &nbsp;|&nbsp; iamniyathnair@gmail.com &nbsp;|&nbsp; linkedin.com/in/niyath-nair-9601b0231 &nbsp;|&nbsp; github.com/Niyathnair &nbsp;|&nbsp; nsquaredzz.github.io</div>
 
 <h2>Research Summary</h2>
-<p>Machine-learning researcher working on <b>efficient video understanding</b>, <b>vision transformers</b> and <b>grounded LLM systems</b>. Author of a proof-backed approach to skipping video patches (<i>Certified Skip</i>; single-author preprint with theory, a competitive-ratio bound and an audit of seven published token reducers), and of CLIF-GPT, a model that gives a frozen LLM physical common sense learned from video. In industry, built <b>AntQL, ranked #1 on all three LiveSQLBench leaderboards</b> (Oct 2026), and production RAG / knowledge-graph systems evaluated against held-out benchmarks. Comfortable moving between theorems, ablations and C++/PyTorch implementations. B.Tech, IIT Jodhpur.</p>
-<p class="note"><b>Research interests:</b> token-efficient video &amp; multimodal models · guarantees for learned and heuristic pipelines · object-centric world models · retrieval and reasoning over structured knowledge · rigorous evaluation of LLM systems</p>
+<p>Machine-learning researcher focused on <b>efficient and trustworthy video understanding</b>: when a vision model can safely skip, track or trust what it sees, and how to prove it. Author of <i>Certified Skip</i> (single-author preprint: certified patch skipping with a competitive-ratio bound and an audit of seven published token reducers), of Certified Track and Crowd-Target (certified tracking, with negative results reported), and of CLIF-GPT, which gives a frozen LLM physical common sense learned from video. In industry, built <b>AntQL, ranked #1 on all three LiveSQLBench leaderboards</b> (Oct 2026) and production RAG / knowledge-graph systems. Moves between theorems, ablations and C++/PyTorch implementations. B.Tech, IIT Jodhpur.</p>
+<p class="note"><b>Research interests:</b> token-efficient video &amp; multimodal models · guarantees for learned and heuristic vision pipelines · tracking and identity under occlusion · object-centric world models and physical reasoning in LLMs · rigorous evaluation</p>
 
 <h2>Education</h2>
 <div class="row"><div><b>Indian Institute of Technology (IIT) Jodhpur</b> — <i>Bachelor of Technology (B.Tech), Materials Engineering</i></div><div class="r">2021 – 2025</div></div>
@@ -45,12 +45,6 @@ a{color:#111}
 <li><b>Implementation:</b> header-only C++17 core at <b>467 fps (352×288) / 89 fps (720p)</b> on one thread. Every decision is implemented twice (C++ and NumPy) and must agree, with 51 tests that check the theorems on data.</li>
 </ul>
 
-<div class="row"><div><b>CLIF-GPT: teaching LLMs intuitive physics from video</b> — <i>PyTorch</i></div><div class="r">github.com/Niyathnair/CLIF-GPT</div></div>
-<ul>
-<li>Built a model that gives a <b>frozen LLM</b> physical common sense learned from video: it tracks objects, learns cause and effect (support lost → fall) and steers next-token predictions on <b>unseen prompts, zero-shot</b>.</li>
-<li>Object-centric dynamics encoder (slot attention, YOLO-World tracking, neural-ODE state prediction) fused into the LLM via cross-attention and a low-rank logit-bias projector, trained JEPA-style; <b>derived a KL-divergence bound</b> between the fused and ideal causal next-token distributions; end-to-end Physion pipeline with live webcam and web demos.</li>
-</ul>
-
 <div class="row"><div><b>Certified Track: certified anchored point tracking</b> — <i>PyTorch, CoTracker3</i></div><div class="r">github.com/nsquaredzz/certified-track</div></div>
 <ul>
 <li>Built a point tracker whose steps carry a proof: each query keeps the raw-pixel template of its query frame, and a match is <b>certified</b> with the multi-scale test from Certified Skip, so certified steps are anchored and do not accumulate error. Uncertified steps fall back to a frozen CoTracker3, whose proposal is checked against the same template.</li>
@@ -63,16 +57,10 @@ a{color:#111}
 <li>Mined a census of clean occlusion episodes from MOT20, and designed a set-valued tracker with layered one-sided certificates (colour budget, tube reachability, neighbour continuity, height). The census showed which layers are identifiable (neighbour bookkeeping excludes 61% of impostors); the first cut cut silent identity switches from 2 to 0 on 16 dev episodes (one new loss). Re-implemented SAMURAI and DAM4SAM-style fixes as baselines.</li>
 </ul>
 
-<div class="row"><div><b>Escaping Flatland: does hyperbolic memory help?</b> — <i>PyTorch, graph neural networks</i></div><div class="r">github.com/nsquaredzz/escaping-flatland</div></div>
+<div class="row"><div><b>CLIF-GPT: teaching LLMs intuitive physics from video</b> — <i>PyTorch</i></div><div class="r">github.com/Niyathnair/CLIF-GPT</div></div>
 <ul>
-<li>Built a hyperbolic context manifold (product of Poincaré disks with complex coordinates) with a test for every mathematical statement it relies on, then ran three pre-planned experiments over 5 seeds: WordNet hierarchy reconstruction, over-smoothing on Cora (2–32 layers) and link prediction on a 2,665-node tree.</li>
-<li><b>Curved space bought capacity, not depth:</b> at 8 dimensions the disks reach 0.990 MAP vs 0.380 for Euclidean, and node phase identifies the branch 99.9% of the time vs 65.2% from magnitude. But curvature does not stop over-smoothing (a flat network with the same activation matches it; a skip connection fixes all four), and the product of disks never clearly beat the plain Poincaré ball. Limitations stated openly.</li>
-</ul>
-
-<div class="row"><div><b>stacktherm: 3D thermal simulator for chip stacks</b> — <i>C++17, finite volume, AMG</i></div><div class="r">github.com/nsquaredzz/stacktherm</div></div>
-<ul>
-<li>Built a simulator that computes its own material inputs for 3D-stacked chips: size-dependent conductivity for Cu, Ru, Co, W and Si (Fuchs–Sondheimer, Mayadas–Shatzkes, Wiedemann–Franz; silicon fitted to bulk k(T) within 2% over 150–600 K), per-interface thermal boundary resistance with provenance, and <b>amorphous-SiO<sub>2</sub> conductivity from atoms</b> (molecular dynamics plus the Wigner formulation).</li>
-<li>C++17 finite-volume solver with algebraic multigrid and a sub-stack scheme that bridges 16 nm lines to µm bond pads without billion-cell meshes; exports layer tables and Ansys APDL orthotropic cards for package-scale tools; browser studio with an error-budget ranking of inputs.</li>
+<li>Built a model that gives a <b>frozen LLM</b> physical common sense learned from video: it tracks objects, learns cause and effect (support lost → fall) and steers next-token predictions on <b>unseen prompts, zero-shot</b>.</li>
+<li>Object-centric dynamics encoder (slot attention, YOLO-World tracking, neural-ODE state prediction) fused into the LLM via cross-attention and a low-rank logit-bias projector, trained JEPA-style; <b>derived a KL-divergence bound</b> between the fused and ideal causal next-token distributions; end-to-end Physion pipeline with live webcam and web demos.</li>
 </ul>
 
 <h2>Industry Research &amp; Engineering Experience</h2>
@@ -96,6 +84,10 @@ a{color:#111}
 </ul>
 
 <h2>Other Projects</h2>
+<div class="row"><div><b>Escaping Flatland: does hyperbolic memory help?</b> — <i>PyTorch, GNNs</i></div><div class="r">github.com/nsquaredzz/escaping-flatland</div></div>
+<ul><li>Hyperbolic context manifold (product of Poincaré disks) with a test per mathematical claim; three experiments over 5 seeds (WordNet, Cora over-smoothing, Disease link prediction). Result: <b>curved space bought capacity, not depth</b> (0.990 vs 0.380 MAP at 8 dimensions; no help against over-smoothing).</li></ul>
+<div class="row"><div><b>stacktherm: 3D thermal simulator for chip stacks</b> — <i>C++17, finite volume</i></div><div class="r">github.com/nsquaredzz/stacktherm</div></div>
+<ul><li>Simulator that computes its own material inputs: size-dependent Cu/Ru/Co/W/Si conductivity, interface resistance with provenance, and <b>amorphous-SiO<sub>2</sub> conductivity from atoms</b> (molecular dynamics + Wigner formulation); AMG finite-volume solver with APDL export. Draws on my materials-engineering training.</li></ul>
 <div class="row"><div><b>Curvetopia</b> — <i>Adobe GenSolve Hackathon</i></div><div class="r">github.com/Niyathnair/Adobe-Gensolve</div></div>
 <ul><li>Geometry pipeline that identifies, regularizes and completes hand-drawn 2D curves: shape-context matching with Hungarian assignment, PCA-aligned fitting, symmetry detection by reflected-point matching, spline merging of fragmented, occluded contours.</li></ul>
 
