@@ -1,19 +1,19 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Niyath Nair – Resume</title>
 <style>
-@page{size:A4;margin:12mm 14mm}
+@page{size:A4;margin:10mm 13mm}
 *{box-sizing:border-box}
-body{font-family:"Lato","Helvetica Neue",Arial,sans-serif;font-size:9.6pt;line-height:1.32;color:#111;margin:0}
+body{font-family:"Lato","Helvetica Neue",Arial,sans-serif;font-size:9.1pt;line-height:1.27;color:#111;margin:0}
 h1{font-size:23pt;text-align:center;margin:0 0 2px;letter-spacing:.3px}
 .contact{text-align:center;font-size:8.2pt;white-space:nowrap;color:#333;margin-bottom:6px}
 .contact a{color:#333;text-decoration:none}
-h2{font-size:10.2pt;letter-spacing:1.1px;text-transform:uppercase;border-bottom:1.3px solid #111;margin:9px 0 4px;padding-bottom:1px}
+h2{font-size:10pt;letter-spacing:1px;text-transform:uppercase;border-bottom:1.3px solid #111;margin:7px 0 3px;padding-bottom:1px}
 .row{display:flex;justify-content:space-between;gap:10px;margin-top:4px;break-inside:avoid}
 .row .r{white-space:nowrap;color:#222}
 .row i{color:#333}
 ul{margin:1px 0 2px;padding-left:15px}
 li{margin:1.2px 0}
 p{margin:2px 0}
-.sk{display:grid;grid-template-columns:128px 1fr;row-gap:1.5px}
+.sk{display:grid;grid-template-columns:132px 1fr;row-gap:1.5px}
 .sk b{font-weight:700}
 .note{color:#444;font-size:8.8pt}
 .pub{margin:3px 0 2px;padding:3px 7px;border-left:3px solid #111;background:#f3f3f3;break-inside:avoid}
@@ -42,13 +42,37 @@ a{color:#111}
 <li><b>Competitive bound:</b> proved the causal rule keeps at most <b>2× the patches of a clairvoyant schedule at Δ/2, plus one</b>, and that no deterministic causal rule is competitive above Δ/2; within 18% of the clairvoyant optimum on real footage.</li>
 <li><b>Audit of seven published token reducers</b> (EVS, RLT, TimeChat-Online, FrameFusion, DyCoke, PruneVid, LongVU) on six planted-event types at matched budgets: consecutive-frame rules miss slow fades, periodic-anchor rules miss brief and small events; the certified rule catches both.</li>
 <li><b>Further results:</b> a sequential test for faint objects (6×6 px, contrast 12: <b>96% kept vs 13%</b> for 0.1 pt of skip rate); a certificate against the copy the model holds (27 → 48/48); a lower bound on sends and a look-ahead rule needing about half as many; heuristic error grows with frame rate (<b>11.6× more wrong pixels</b> at 25–30 fps).</li>
-<li><b>Implementation:</b> header-only C++17 core at <b>467 fps (352×288) / 89 fps (720p)</b> on one thread. Every decision is implemented twice (C++ and NumPy) and must agree, with 51 tests that check the theorems on data; failed ideas are documented alongside results.</li>
+<li><b>Implementation:</b> header-only C++17 core at <b>467 fps (352×288) / 89 fps (720p)</b> on one thread. Every decision is implemented twice (C++ and NumPy) and must agree, with 51 tests that check the theorems on data.</li>
 </ul>
 
 <div class="row"><div><b>CLIF-GPT: teaching LLMs intuitive physics from video</b> — <i>PyTorch</i></div><div class="r">github.com/Niyathnair/CLIF-GPT</div></div>
 <ul>
 <li>Built a model that gives a <b>frozen LLM</b> physical common sense learned from video: it tracks objects, learns cause and effect (support lost → fall) and steers next-token predictions on <b>unseen prompts, zero-shot</b>.</li>
 <li>Object-centric dynamics encoder (slot attention, YOLO-World tracking, neural-ODE state prediction) fused into the LLM via cross-attention and a low-rank logit-bias projector, trained JEPA-style; <b>derived a KL-divergence bound</b> between the fused and ideal causal next-token distributions; end-to-end Physion pipeline with live webcam and web demos.</li>
+</ul>
+
+<div class="row"><div><b>Certified Track: certified anchored point tracking</b> — <i>PyTorch, CoTracker3</i></div><div class="r">github.com/nsquaredzz/certified-track</div></div>
+<ul>
+<li>Built a point tracker whose steps carry a proof: each query keeps the raw-pixel template of its query frame, and a match is <b>certified</b> with the multi-scale test from Certified Skip, so certified steps are anchored and do not accumulate error. Uncertified steps fall back to a frozen CoTracker3, whose proposal is checked against the same template.</li>
+<li>Evaluated on TAP-Vid DAVIS: the certificate is sparse but precise (fires on 10–12% of visible frames; <b>93–100% of certified steps within 4 px</b> of truth; none on occluded frames) and the hybrid <b>equals its backbone to the decimal</b> (AJ 71.9 / δ<sub>avg</sub> 85.1 / OA 91.5), a clean negative result reported with the reason. Derived the exact closed-form brightness offset, which certifies 25× more frames than the midrange used previously. 24 tests.</li>
+</ul>
+
+<div class="row"><div><b>Crowd-Target: identity-switch detection for one person in a crowd</b> — <i>SAM 2.1, conformal testing</i></div><div class="r">github.com/nsquaredzz/crowd-target</div></div>
+<ul>
+<li>Proposed an <b>anytime-valid switch detector</b> on a frozen SAM 2.1: online conformal p-values on a tracked person's appearance stream feed a test martingale, so by Ville's inequality P(false alarm, ever) ≤ α with no training and no noise model. Pre-registered a kill criterion, and the run <b>falsified the approach</b>: after occlusion a person's appearance is an outlier to their own history on ~half of real MOT20 episodes, so the detector fires on appearance change, not identity change.</li>
+<li>Mined a census of clean occlusion episodes from MOT20, and designed a set-valued tracker with layered one-sided certificates (colour budget, tube reachability, neighbour continuity, height). The census showed which layers are identifiable (neighbour bookkeeping excludes 61% of impostors); the first cut cut silent identity switches from 2 to 0 on 16 dev episodes (one new loss). Re-implemented SAMURAI and DAM4SAM-style fixes as baselines.</li>
+</ul>
+
+<div class="row"><div><b>Escaping Flatland: does hyperbolic memory help?</b> — <i>PyTorch, graph neural networks</i></div><div class="r">github.com/nsquaredzz/escaping-flatland</div></div>
+<ul>
+<li>Built a hyperbolic context manifold (product of Poincaré disks with complex coordinates) with a test for every mathematical statement it relies on, then ran three pre-planned experiments over 5 seeds: WordNet hierarchy reconstruction, over-smoothing on Cora (2–32 layers) and link prediction on a 2,665-node tree.</li>
+<li><b>Curved space bought capacity, not depth:</b> at 8 dimensions the disks reach 0.990 MAP vs 0.380 for Euclidean, and node phase identifies the branch 99.9% of the time vs 65.2% from magnitude. But curvature does not stop over-smoothing (a flat network with the same activation matches it; a skip connection fixes all four), and the product of disks never clearly beat the plain Poincaré ball. Limitations stated openly.</li>
+</ul>
+
+<div class="row"><div><b>stacktherm: 3D thermal simulator for chip stacks</b> — <i>C++17, finite volume, AMG</i></div><div class="r">github.com/nsquaredzz/stacktherm</div></div>
+<ul>
+<li>Built a simulator that computes its own material inputs for 3D-stacked chips: size-dependent conductivity for Cu, Ru, Co, W and Si (Fuchs–Sondheimer, Mayadas–Shatzkes, Wiedemann–Franz; silicon fitted to bulk k(T) within 2% over 150–600 K), per-interface thermal boundary resistance with provenance, and <b>amorphous-SiO<sub>2</sub> conductivity from atoms</b> (molecular dynamics plus the Wigner formulation).</li>
+<li>C++17 finite-volume solver with algebraic multigrid and a sub-stack scheme that bridges 16 nm lines to µm bond pads without billion-cell meshes; exports layer tables and Ansys APDL orthotropic cards for package-scale tools; browser studio with an error-budget ranking of inputs.</li>
 </ul>
 
 <h2>Industry Research &amp; Engineering Experience</h2>
@@ -76,17 +100,16 @@ a{color:#111}
 <ul><li>Geometry pipeline that identifies, regularizes and completes hand-drawn 2D curves: shape-context matching with Hungarian assignment, PCA-aligned fitting, symmetry detection by reflected-point matching, spline merging of fragmented, occluded contours.</li></ul>
 
 <h2>Awards</h2>
-<div class="row"><div><b>#1 on all three LiveSQLBench leaderboards</b> (AntQL)</div><div class="r">Oct 2026</div></div>
-<div class="row" style="margin-top:1px"><div><b>Powerhouse Player Award</b>, slice Small Finance Bank</div><div class="r">2026</div></div>
+<div class="row"><div><b>Powerhouse Player Award</b>, slice Small Finance Bank</div><div class="r">2026</div></div>
 <div class="row" style="margin-top:1px"><div><b>National Semi-Finalist (Top 50)</b>, Tata Imagination Challenge</div><div class="r">2025</div></div>
 
 <h2>Technical Skills</h2>
 <div class="sk">
 <b>Languages</b><span>Python, C++17, SQL, TypeScript</span>
 <b>ML &amp; Deep Learning</b><span>PyTorch, Hugging Face Transformers, TensorFlow, scikit-learn, XGBoost, vision transformers (ViT), JEPA, neural ODEs</span>
-<b>Vision &amp; Multimodal</b><span>Qwen2-VL, SigLIP, YOLO-World, ByteTrack, slot attention, DAVIS / Physion, persistent homology, token pruning</span>
+<b>Vision &amp; Multimodal</b><span>Qwen2-VL, SAM 2.1, CoTracker3, SigLIP, YOLO-World, ByteTrack, slot attention, DAVIS / TAP-Vid / MOT20 / Physion, persistent homology, token pruning</span>
 <b>LLMs &amp; Retrieval</b><span>LLM agents, RAG, MCP, knowledge graphs, text-to-SQL, BM25, pgvector, reranking</span>
-<b>Theory &amp; Evaluation</b><span>Proofs and competitive analysis, sequential detection, test-set design, LLM-as-judge, recall@k, nDCG, ablations, benchmark audits</span>
-<b>Systems &amp; Cloud</b><span>PostgreSQL (RLS, asyncpg), FastAPI, Celery, Redis, Next.js, AWS (ECS, Aurora), Terraform</span>
+<b>Theory &amp; Evals</b><span>Proofs and competitive analysis, sequential detection, conformal test martingales, hyperbolic geometry, pre-registered kill criteria, test-set design, LLM-as-judge, recall@k, nDCG, ablations, benchmark audits</span>
+<b>Systems &amp; Sci. Comp.</b><span>Finite-volume solvers, algebraic multigrid, molecular dynamics, CMake, pybind11; PostgreSQL (RLS, asyncpg), FastAPI, Celery, Redis, Next.js, AWS (ECS, Aurora), Terraform</span>
 </div>
 </body></html>
