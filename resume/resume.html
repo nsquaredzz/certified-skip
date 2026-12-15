@@ -32,22 +32,17 @@ a{color:#111}
 <div class="row"><div><b>Indian Institute of Technology (IIT) Jodhpur</b> — <i>Bachelor of Technology (B.Tech)</i></div><div class="r">2021 – 2025</div></div>
 <p>Core Member, Google Developer Student Club (2022–25).</p>
 
-<h2>Research Papers</h2>
-<div class="pub"><b>Certified Event-Proportional Video Compute: Skip Certificates for Moving Cameras, a Bound on What Any Sound Rule Must Keep, and an Audit of Video Token Reducers.</b> <b>N. Nair</b> (sole author). Manuscript, Nov 2026 (arXiv submission pending). Paper source and code: github.com/nsquaredzz/certified-skip</div>
-<ul>
-<li><b>Moving cameras:</b> extended the certificate to a group of warps (per-frame homography + per-patch refinement, reference held in a world canvas). Drops a <b>median 72.8% of patches on 90 DAVIS 2017 clips</b> vs 43.5% for the best fixed-camera rule, with <b>zero violations in 20,242 audited patches</b> (exact persistence diagrams).</li>
-<li><b>Competitive bound:</b> proved the causal rule keeps at most <b>2× the patches of a clairvoyant schedule at Δ/2, plus one</b>, and that no deterministic causal rule is competitive above Δ/2; empirically within 18% of the clairvoyant optimum on real footage.</li>
-<li><b>Audit of seven published token reducers</b> (EVS, RLT, TimeChat-Online, FrameFusion, DyCoke, PruneVid, LongVU) on six planted-event types at matched budgets: consecutive-frame rules miss slow fades, periodic-anchor rules miss brief and small events; the certified rule catches both.</li>
-</ul>
-
 <h2>Research Projects</h2>
 <div class="row"><div><b>Certified Skip: certified patch skipping for video transformers</b> — <i>C++17, PyTorch</i></div><div class="r">github.com/nsquaredzz/certified-skip</div></div>
+<p class="note" style="margin-bottom:2px">Sole author. Manuscript: <i>Certified Event-Proportional Video Compute: Skip Certificates for Moving Cameras, a Bound on What Any Sound Rule Must Keep, and an Audit of Video Token Reducers</i> (Nov 2026; arXiv submission pending).</p>
 <ul>
-<li>Designed a one-line rule — skip a patch while the spread of its change since the last sent copy stays below Δ — and <b>proved</b> (via the 2007 persistence-diagram stability theorem) that no feature of contrast Δ or more appears, vanishes, splits or merges in a skipped patch; a matching construction shows the threshold cannot be raised.</li>
-<li>Skips a <b>median 98.9% of patches over 25 fixed-camera clips</b> (90.8% worst case) and keeps every planted 3×3 and 5×5 px object and 249/250 slow fades.</li>
-<li><b>End-to-end with an unmodified Qwen2-VL-2B:</b> a slowly appearing object reached the model in <b>48/48 trials vs 6/48</b> for a consecutive-frame heuristic at the same skip rate; a certificate against the copy the model actually holds raised this from 27 to 48/48 on a fade-in test, at ~0.5 pt of skip rate.</li>
-<li>Added a <b>sequential quickest-detection test</b> for objects too faint for any single frame (6×6 px, contrast 12: <b>96% kept vs 13%</b> for 0.1 pt of skip rate); a <b>lower bound on sends</b> and a look-ahead rule needing about half the sends at 8 frames; and showed heuristic error grows with frame rate (median <b>11.6× more wrong pixels</b> at 25–30 fps).</li>
-<li>Header-only C++17 core at <b>467 fps (352×288) / 89 fps (720p)</b> on one thread; pixel-accurate object masks at 19–25 fps on 1080p. Every decision is implemented twice (C++ and NumPy) and must agree, with 51 tests that check the theorems on data. Documented failed ideas alongside results.</li>
+<li><b>Rule and proof:</b> skip a patch while the spread of its change since the last sent copy stays below Δ. Proved (via the 2007 persistence-diagram stability theorem) that no feature of contrast Δ or more appears, vanishes, splits or merges in a skipped patch; a matching construction shows the threshold cannot be raised.</li>
+<li><b>Fixed cameras:</b> skips a <b>median 98.9% of patches over 25 clips</b> (90.8% worst case) and keeps every planted 3×3 and 5×5 px object and 249/250 slow fades. With an unmodified <b>Qwen2-VL-2B</b>, a slowly appearing object reached the model in <b>48/48 trials vs 6/48</b> for a consecutive-frame heuristic at the same skip rate.</li>
+<li><b>Moving cameras:</b> extended the certificate to a group of warps (per-frame homography + per-patch refinement, world-canvas reference). Drops a <b>median 72.8% of patches on 90 DAVIS 2017 clips</b> vs 43.5% for the best fixed-camera rule, with <b>zero violations in 20,242 audited patches</b>.</li>
+<li><b>Competitive bound:</b> proved the causal rule keeps at most <b>2× the patches of a clairvoyant schedule at Δ/2, plus one</b>, and that no deterministic causal rule is competitive above Δ/2; within 18% of the clairvoyant optimum on real footage.</li>
+<li><b>Audit of seven published token reducers</b> (EVS, RLT, TimeChat-Online, FrameFusion, DyCoke, PruneVid, LongVU) on six planted-event types at matched budgets: consecutive-frame rules miss slow fades, periodic-anchor rules miss brief and small events; the certified rule catches both.</li>
+<li><b>Further results:</b> a sequential test for faint objects (6×6 px, contrast 12: <b>96% kept vs 13%</b> for 0.1 pt of skip rate); a certificate against the copy the model holds (27 → 48/48); a lower bound on sends and a look-ahead rule needing about half as many; heuristic error grows with frame rate (<b>11.6× more wrong pixels</b> at 25–30 fps).</li>
+<li><b>Implementation:</b> header-only C++17 core at <b>467 fps (352×288) / 89 fps (720p)</b> on one thread. Every decision is implemented twice (C++ and NumPy) and must agree, with 51 tests that check the theorems on data; failed ideas are documented alongside results.</li>
 </ul>
 
 <div class="row"><div><b>CLIF-GPT: teaching LLMs intuitive physics from video</b> — <i>PyTorch</i></div><div class="r">github.com/Niyathnair/CLIF-GPT</div></div>
